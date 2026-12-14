@@ -131,7 +131,7 @@ export default function CinematicExpandingHero({
   return (
     <section
       aria-label="Cinematic Expanding Hero spotly"
-      className="relative h-screen min-h-[700px] w-full overflow-hidden bg-slate-950 select-none"
+      className="relative h-[100svh] min-h-[600px] max-h-[880px] w-full overflow-hidden bg-slate-950 select-none sm:h-screen sm:min-h-[700px] sm:max-h-none"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >
@@ -184,8 +184,8 @@ export default function CinematicExpandingHero({
           <div className="pointer-events-none absolute inset-x-0 bottom-0 z-[2] h-44 bg-gradient-to-t from-black/65 via-black/20 to-transparent" />
         </div>
 
-        {/* 3. TRANSPARENT OVERLAID NAVBAR (h-20, white crisp text) */}
-        <header className="relative z-30 mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-12">
+        {/* 3. TRANSPARENT OVERLAID NAVBAR */}
+        <header className="relative z-30 mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-2 px-4 sm:h-20 sm:gap-4 sm:px-8 lg:px-12">
           {/* Left: spotly Transparent Logo */}
           <button
             type="button"
@@ -199,7 +199,7 @@ export default function CinematicExpandingHero({
             <SpotlyLogo
               variant="mono-white"
               height={32}
-              className="drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] transition-transform group-hover:scale-[1.03]"
+              className="h-[26px] drop-shadow-[0_2px_10px_rgba(0,0,0,0.45)] transition-transform group-hover:scale-[1.03] sm:h-[32px]"
             />
           </button>
 
@@ -251,7 +251,7 @@ export default function CinematicExpandingHero({
           </nav>
 
           {/* Far Right: Search Icon, Wishlist/User Profile Icons, Compact Pill CTA */}
-          <div className="flex shrink-0 items-center gap-2.5 sm:gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <Link
               href={`/trip/${activeInviteCode}`}
               className="hidden rounded-full border border-white/30 bg-white/10 px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-md transition hover:bg-white/20 xl:inline-flex"
@@ -264,18 +264,18 @@ export default function CinematicExpandingHero({
               onClick={onFocusSearchBar}
               aria-label="Cari mood atau buka pencarian"
               title="Pencarian Mood & Lokasi"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:border-white/60 hover:bg-white/20"
+              className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:border-white/60 hover:bg-white/20 sm:h-9 sm:w-9"
             >
-              <Search className="h-4 w-4" />
+              <Search className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </button>
 
             <button
               type="button"
               onClick={onOpenSaved}
               aria-label="Wishlist Tersimpan"
-              className="relative flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:border-white/60 hover:bg-white/20"
+              className="relative flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:border-white/60 hover:bg-white/20 sm:h-9 sm:w-9"
             >
-              <Heart className={`h-4 w-4 ${savedIds.length > 0 ? 'fill-rose-400 text-rose-400' : ''}`} />
+              <Heart className={`h-3.5 w-3.5 sm:h-4 sm:w-4 ${savedIds.length > 0 ? 'fill-rose-400 text-rose-400' : ''}`} />
               {savedIds.length > 0 && (
                 <span className="tabular-nums absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#F59E0B] px-1 text-[9px] font-bold text-slate-950">
                   {savedIds.length}
@@ -293,9 +293,9 @@ export default function CinematicExpandingHero({
                 }}
                 aria-label="Profil Pengguna"
                 title={`Profil: ${nickname}`}
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:border-white/60 hover:bg-white/20"
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-md transition hover:border-white/60 hover:bg-white/20 sm:h-9 sm:w-9"
               >
-                <User className="h-4 w-4" />
+                <User className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
               </button>
 
               {profileMenuOpen && (
@@ -332,7 +332,7 @@ export default function CinematicExpandingHero({
             <button
               type="button"
               onClick={onPrimaryCta}
-              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#0F172A] shadow-lg transition hover:bg-[#F59E0B] hover:text-white active:scale-95"
+              className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-[#0F172A] shadow-lg transition hover:bg-[#F59E0B] hover:text-white active:scale-95 sm:gap-1.5 sm:px-4 sm:py-2 sm:text-xs"
             >
               <CtaIcon className="h-3.5 w-3.5" />
               <span>{ctaPillLabel}</span>
@@ -341,7 +341,7 @@ export default function CinematicExpandingHero({
         </header>
 
         {/* Mobile Tab Strip inside Hero */}
-        <div className="relative z-30 flex items-center gap-2 overflow-x-auto px-5 pb-2 lg:hidden">
+        <div className="no-scrollbar relative z-30 flex items-center gap-1.5 overflow-x-auto px-4 pb-2 lg:hidden">
           {NAV_TABS.map((item) => {
             const isActive =
               item.id !== 'maia' &&
@@ -360,7 +360,7 @@ export default function CinematicExpandingHero({
                     setActiveIndex(0);
                   }
                 }}
-                className={`shrink-0 rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-[0.15em] backdrop-blur-md transition ${
+                className={`shrink-0 rounded-full px-2.5 py-1 text-[9.5px] font-bold uppercase tracking-[0.1em] backdrop-blur-md transition ${
                   isActive
                     ? 'bg-[#F59E0B] text-slate-950'
                     : 'border border-white/30 bg-white/10 text-white'
@@ -372,27 +372,27 @@ export default function CinematicExpandingHero({
           })}
         </div>
 
-        {/* Side Floating Prev / Next Edge Buttons (Left & Right Edges) */}
+        {/* Side Floating Prev / Next Edge Buttons (Tablet & Desktop only so mobile copy isn't overlapped) */}
         <button
           type="button"
           onClick={handlePrev}
           aria-label="Slide sebelumnya"
-          className="absolute left-3 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black/30 text-white shadow-xl backdrop-blur-md transition hover:scale-105 hover:border-[#F59E0B] hover:bg-black/55 active:scale-95 sm:left-5 sm:h-12 sm:w-12"
+          className="hidden md:flex absolute left-4 top-1/2 z-30 h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black/30 text-white shadow-xl backdrop-blur-md transition hover:scale-105 hover:border-[#F59E0B] hover:bg-black/55 active:scale-95 lg:left-5 lg:h-12 lg:w-12"
         >
-          <ChevronLeft className="h-5 w-5 sm:h-6 sm:w-6" />
+          <ChevronLeft className="h-5 w-5 lg:h-6 lg:w-6" />
         </button>
 
         <button
           type="button"
           onClick={handleNext}
           aria-label="Slide berikutnya"
-          className="absolute right-3 top-1/2 z-30 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black/30 text-white shadow-xl backdrop-blur-md transition hover:scale-105 hover:border-[#F59E0B] hover:bg-black/55 active:scale-95 sm:right-5 sm:h-12 sm:w-12"
+          className="hidden md:flex absolute right-4 top-1/2 z-30 h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/40 bg-black/30 text-white shadow-xl backdrop-blur-md transition hover:scale-105 hover:border-[#F59E0B] hover:bg-black/55 active:scale-95 lg:right-5 lg:h-12 lg:w-12"
         >
-          <ChevronRight className="h-5 w-5 sm:h-6 sm:w-6" />
+          <ChevronRight className="h-5 w-5 lg:h-6 lg:w-6" />
         </button>
 
         {/* 4. HERO BODY LAYOUT: LEFT STAGGERED CONTENT + RIGHT-BOTTOM QUEUE */}
-        <div className="relative z-20 mx-auto flex h-[calc(100%-5rem)] max-w-[1440px] flex-col justify-between px-16 pb-8 pt-6 sm:px-20 lg:flex-row lg:items-end lg:px-24 lg:pb-12">
+        <div className="relative z-20 mx-auto flex h-[calc(100%-6.25rem)] max-w-[1440px] flex-col justify-between px-5 pb-6 pt-3 sm:h-[calc(100%-5rem)] sm:px-14 sm:pb-8 sm:pt-6 lg:flex-row lg:items-end lg:px-24 lg:pb-12">
           {/* LEFT CONTENT: Vertically Centered Max-W-XL */}
           <div className="my-auto max-w-xl lg:pb-10">
             <AnimatePresence mode="wait">
@@ -452,7 +452,7 @@ export default function CinematicExpandingHero({
                       transition: { duration: 0.55, ease: TRIPWE_EASE },
                     },
                   }}
-                  className="mt-3 font-display text-5xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-6xl lg:text-[68px]"
+                  className="mt-2.5 font-display text-[38px] font-black uppercase leading-[0.96] tracking-tight text-white sm:mt-3 sm:text-6xl lg:text-[68px]"
                 >
                   <span className="block">{activeSlide.line1}</span>
                   <span className="block">{activeSlide.line2}</span>
@@ -468,7 +468,7 @@ export default function CinematicExpandingHero({
                       transition: { duration: 0.52, ease: TRIPWE_EASE },
                     },
                   }}
-                  className="mt-4 max-w-md text-xs leading-relaxed text-white/80 sm:text-sm"
+                  className="mt-2.5 max-w-md line-clamp-3 text-xs leading-relaxed text-white/85 sm:mt-4 sm:line-clamp-none sm:text-sm"
                 >
                   {activeSlide.description}
                 </motion.p>
@@ -483,16 +483,16 @@ export default function CinematicExpandingHero({
                       transition: { duration: 0.52, ease: TRIPWE_EASE },
                     },
                   }}
-                  className="mt-7 flex flex-wrap items-center gap-4"
+                  className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-4"
                 >
                   <button
                     type="button"
                     onClick={() => onToggleSave(activeSlide.place.id)}
                     aria-label="Simpan ke Wishlist"
                     title="Simpan ke Wishlist"
-                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#F59E0B] text-white shadow-lg transition hover:bg-amber-500 active:scale-95"
+                    className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#F59E0B] text-white shadow-lg transition hover:bg-amber-500 active:scale-95 sm:h-11 sm:w-11"
                   >
-                    <Bookmark className={`h-4.5 w-4.5 ${isBookmarked ? 'fill-white' : ''}`} />
+                    <Bookmark className={`h-4 w-4 sm:h-4.5 sm:w-4.5 ${isBookmarked ? 'fill-white' : ''}`} />
                   </button>
 
                   <button
@@ -504,7 +504,7 @@ export default function CinematicExpandingHero({
                         onAddToItinerary(activeSlide.place);
                       }
                     }}
-                    className="rounded-full border border-white/60 px-6 py-3 text-xs font-bold uppercase tracking-[0.15em] text-white transition-all hover:bg-white hover:text-slate-950 active:scale-[0.98]"
+                    className="rounded-full border border-white/60 px-4 py-2.5 text-[11px] font-bold uppercase tracking-[0.12em] text-white transition-all hover:bg-white hover:text-slate-950 active:scale-[0.98] sm:px-6 sm:py-3 sm:text-xs sm:tracking-[0.15em]"
                   >
                     {activeSlide.ctaLabel}
                   </button>
@@ -512,7 +512,7 @@ export default function CinematicExpandingHero({
                   <button
                     type="button"
                     onClick={() => onViewDetail(activeSlide.place)}
-                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-[0.12em] text-white/80 transition hover:text-white"
+                    className="inline-flex items-center gap-1.5 px-1.5 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-white/85 transition hover:text-white sm:text-xs sm:tracking-[0.12em]"
                   >
                     <Eye className="h-3.5 w-3.5" />
                     <span>LIHAT DETAIL</span>
@@ -573,11 +573,31 @@ export default function CinematicExpandingHero({
               })}
             </div>
 
-            {/* Bottom Controls Row: Interactive 12-Slide Dots Track + Giant Counter */}
-            <div className="mt-5 flex items-center">
+            {/* Bottom Controls Row: Mobile Nav Arrows + Interactive 12-Slide Dots Track + Giant Counter */}
+            <div className="mt-3 flex items-center sm:mt-5">
+              {/* Compact Prev/Next controls on mobile bottom bar instead of overlapping text */}
+              <div className="mr-3 flex items-center gap-1.5 md:hidden">
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Slide sebelumnya (mobile)"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/35 bg-black/35 text-white backdrop-blur-md active:scale-95"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Slide berikutnya (mobile)"
+                  className="flex h-9 w-9 items-center justify-center rounded-full border border-white/35 bg-black/35 text-white backdrop-blur-md active:scale-95"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+
               {/* Interactive multi-slide jump bar */}
               <div
-                className="mr-5 flex flex-1 items-center gap-1.5"
+                className="mr-3 flex flex-1 items-center gap-1 sm:mr-5 sm:gap-1.5"
                 role="tablist"
                 aria-label="Pilih slide destinasi"
               >
@@ -603,7 +623,7 @@ export default function CinematicExpandingHero({
               </div>
 
               {/* Giant Tabular Slide Number + Total */}
-              <div className="flex items-baseline gap-1.5 overflow-hidden">
+              <div className="flex items-baseline gap-1 overflow-hidden sm:gap-1.5">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={`${tabKey}-num-${safeIndex}`}
@@ -611,12 +631,12 @@ export default function CinematicExpandingHero({
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: -24, opacity: 0 }}
                     transition={{ duration: 0.28, ease: TRIPWE_EASE }}
-                    className="tabular-nums block font-display text-5xl font-black leading-none text-white sm:text-6xl"
+                    className="tabular-nums block font-display text-3xl font-black leading-none text-white sm:text-6xl"
                   >
                     {String(safeIndex + 1).padStart(2, '0')}
                   </motion.span>
                 </AnimatePresence>
-                <span className="tabular-nums text-sm font-bold text-white/50 sm:text-base">
+                <span className="tabular-nums text-xs font-bold text-white/55 sm:text-base">
                   / {String(slides.length).padStart(2, '0')}
                 </span>
               </div>

@@ -36,6 +36,8 @@ export default function SpotlyLogo({
         ? '/images/spotly-logo-dark.png'
         : '/images/spotly-logo.png';
 
+  const hasHeightClass = /\bh-/.test(className);
+
   return (
     <Image
       src={src}
@@ -43,7 +45,7 @@ export default function SpotlyLogo({
       width={width}
       height={height}
       priority
-      style={{ height, width: 'auto' }}
+      style={hasHeightClass ? { width: 'auto' } : { height, width: 'auto' }}
       className={`shrink-0 object-contain ${className}`}
     />
   );

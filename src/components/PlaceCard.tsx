@@ -138,7 +138,7 @@ export default function PlaceCard({
         </motion.button>
 
         {/* Bottom-left category & opening hours chip */}
-        <span className="absolute bottom-3 left-3.5 rounded-full bg-[#0F172A]/80 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm">
+        <span className="absolute bottom-3 left-3.5 max-w-[56%] truncate rounded-full bg-[#0F172A]/80 px-2.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm sm:max-w-[64%]">
           {place.opening_hours}
         </span>
 
@@ -159,7 +159,7 @@ export default function PlaceCard({
       </div>
 
       {/* Card Body */}
-      <div className="flex flex-1 flex-col p-5">
+      <div className="flex flex-1 flex-col p-4 sm:p-5">
         {/* Location & Rating Row */}
         <div className="flex items-center justify-between gap-2 text-xs text-slate-500">
           <div className="flex items-center gap-1 truncate font-medium">
@@ -177,7 +177,7 @@ export default function PlaceCard({
           </div>
         </div>
 
-        <h3 className="mt-2 line-clamp-1 font-display text-lg font-bold text-[#0F172A] group-hover:text-[#4F46E5] transition-colors">
+        <h3 className="mt-2 line-clamp-1 font-display text-base font-bold text-[#0F172A] transition-colors group-hover:text-[#4F46E5] sm:text-lg">
           {place.name}
         </h3>
         <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-500">
@@ -282,7 +282,7 @@ export default function PlaceCard({
             <button
               type="button"
               onClick={() => onViewDetail(place)}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[#0F172A] px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-slate-800 active:scale-[0.98]"
+              className="inline-flex flex-1 whitespace-nowrap items-center justify-center gap-1.5 rounded-full bg-[#0F172A] px-3 py-2 text-[11.5px] font-semibold text-white transition hover:bg-slate-800 active:scale-[0.98] sm:px-3.5 sm:text-xs"
             >
               <Eye className="h-3.5 w-3.5" />
               <span>Lihat Detail</span>
@@ -291,7 +291,7 @@ export default function PlaceCard({
             <button
               type="button"
               onClick={() => onAddToItinerary(place)}
-              className={`inline-flex flex-1 items-center justify-center gap-1 rounded-full border px-3.5 py-2 text-xs font-semibold transition active:scale-[0.98] ${
+              className={`inline-flex flex-1 whitespace-nowrap items-center justify-center gap-1 rounded-full border px-3 py-2 text-[11.5px] font-semibold transition active:scale-[0.98] sm:px-3.5 sm:text-xs ${
                 isAddedToTrip
                   ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
                   : 'border-[#0F172A] bg-white text-[#0F172A] hover:bg-[#EEF2FF] hover:border-[#4F46E5] hover:text-[#4F46E5]'

@@ -67,7 +67,7 @@ export default function Navbar({
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-[#E2E8F0] bg-white/90 backdrop-blur-md">
-      <div className="mx-auto flex h-[72px] max-w-[1380px] items-center justify-between gap-2 px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-15 max-w-[1380px] items-center justify-between gap-2 px-3.5 sm:h-[72px] sm:px-6 lg:px-8">
         {/* Left: spotly Brand Logo */}
         <div className="flex shrink-0 items-center gap-2.5">
           <button
@@ -76,7 +76,7 @@ export default function Navbar({
             className="group flex shrink-0 items-center text-left transition-transform hover:scale-[1.02] focus:outline-none"
             aria-label="spotly Beranda"
           >
-            <SpotlyLogo variant="light" height={34} />
+            <SpotlyLogo variant="light" height={34} className="h-[26px] sm:h-[34px]" />
           </button>
         </div>
 
@@ -130,13 +130,13 @@ export default function Navbar({
           <button
             type="button"
             onClick={onOpenSaved}
-            className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-slate-700 transition hover:border-[#4F46E5]/40 hover:bg-[#EEF2FF]/50 hover:text-[#4F46E5]"
+            className="relative flex h-8.5 w-8.5 items-center justify-center rounded-full border border-[#E2E8F0] bg-white text-slate-700 transition hover:border-[#4F46E5]/40 hover:bg-[#EEF2FF]/50 hover:text-[#4F46E5] sm:h-10 sm:w-10"
             aria-label="Wishlist Tersimpan"
             title="Tempat Tersimpan"
           >
-            <Heart className={`h-4.5 w-4.5 ${savedCount > 0 ? 'fill-rose-500 text-rose-500' : ''}`} />
+            <Heart className={`h-4 w-4 sm:h-4.5 sm:w-4.5 ${savedCount > 0 ? 'fill-rose-500 text-rose-500' : ''}`} />
             {savedCount > 0 && (
-              <span className="tabular-nums absolute -right-1 -top-1 flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-[#4F46E5] px-1 text-[10px] font-bold text-white ring-2 ring-white">
+              <span className="tabular-nums absolute -right-1 -top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#4F46E5] px-1 text-[9.5px] font-bold text-white ring-2 ring-white sm:h-4.5 sm:min-w-4.5 sm:text-[10px]">
                 {savedCount}
               </span>
             )}
@@ -150,7 +150,7 @@ export default function Navbar({
                 setDraftName(nickname);
                 setEditingProfile((v) => !v);
               }}
-              className="flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white py-1 pl-1 pr-3 transition hover:border-slate-300"
+              className="flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white p-0.5 transition hover:border-slate-300 sm:py-1 sm:pl-1 sm:pr-3"
               title="Ubah nama panggilan kolaborasi (Guest Mode)"
             >
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#4F46E5] to-indigo-600 text-xs font-bold text-white">
@@ -200,16 +200,16 @@ export default function Navbar({
           <button
             type="button"
             onClick={onPrimaryCta}
-            className="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full bg-[#0F172A] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-slate-800 active:scale-[0.98] sm:px-5 sm:text-sm"
+            className="inline-flex shrink-0 whitespace-nowrap items-center gap-1 rounded-full bg-[#0F172A] px-3 py-2 text-[11px] font-semibold text-white shadow-sm transition hover:bg-slate-800 active:scale-[0.98] sm:gap-1.5 sm:px-5 sm:py-2.5 sm:text-sm"
           >
-            <CtaIcon className="h-4 w-4" />
+            <CtaIcon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             <span>{ctaConfig.label}</span>
           </button>
         </div>
       </div>
 
       {/* Mobile & Tablet Horizontal Tab Strip */}
-      <div className="flex items-center gap-1 overflow-x-auto border-t border-[#E2E8F0] bg-white px-4 py-2 lg:hidden">
+      <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto border-t border-[#E2E8F0] bg-white px-3 py-1.5 lg:hidden">
         {NAV_ITEMS.map((item) => {
           const isActive = activeTab === item.id;
           return (
@@ -217,7 +217,7 @@ export default function Navbar({
               key={item.id}
               type="button"
               onClick={() => onSelectTab(item.id)}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`shrink-0 rounded-full px-3 py-1 text-[11.5px] font-semibold transition ${
                 isActive
                   ? 'bg-[#EEF2FF] text-[#4F46E5]'
                   : 'text-slate-600 hover:bg-slate-100'

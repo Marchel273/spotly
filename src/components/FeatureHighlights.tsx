@@ -116,8 +116,8 @@ export default function FeatureHighlights({ activeTab }: FeatureHighlightsProps)
   const items = FEATURES_BY_TAB[key];
 
   return (
-    <section aria-label="Keunggulan Fitur" className="mx-auto mt-10 max-w-[1380px] px-4 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <section aria-label="Keunggulan Fitur" className="mx-auto mt-6 max-w-[1380px] px-4 sm:mt-10 sm:px-6 lg:px-8">
+      <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
         {items.map((item, idx) => {
           const Icon = item.icon;
           return (
@@ -128,13 +128,13 @@ export default function FeatureHighlights({ activeTab }: FeatureHighlightsProps)
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: idx * 0.08, ease: TRIPWE_EASE }}
               whileHover={{ y: -4 }}
-              className="group rounded-2xl border border-[#E2E8F0] bg-white p-5 shadow-2xs transition-shadow hover:border-[#4F46E5]/30 hover:shadow-md"
+              className="group rounded-2xl border border-[#E2E8F0] bg-white p-3.5 shadow-2xs transition-shadow hover:border-[#4F46E5]/30 hover:shadow-md sm:p-5"
             >
-              <div className="flex items-start gap-4">
+              <div className="flex items-start gap-3 sm:gap-4">
                 <div
-                  className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full ${item.tint} transition-transform duration-300 group-hover:scale-110`}
+                  className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full ${item.tint} transition-transform duration-300 group-hover:scale-110 sm:h-11 sm:w-11`}
                 >
-                  <Icon className="h-5 w-5" />
+                  <Icon className="h-4.5 w-4.5 sm:h-5 sm:w-5" />
                 </div>
                 <div>
                   <h3 className="font-display text-sm font-bold text-[#0F172A]">{item.title}</h3>

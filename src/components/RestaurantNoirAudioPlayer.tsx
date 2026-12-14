@@ -565,8 +565,8 @@ export default function RestaurantNoirAudioPlayer({ isActive }: RestaurantNoirAu
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.94 }}
             transition={{ duration: 0.28, ease: TRIPWE_EASE }}
-            className={`fixed left-4 z-40 sm:left-6 ${
-              aboveBackToTop ? 'bottom-[74px]' : 'bottom-6'
+            className={`fixed left-3.5 z-40 sm:left-6 ${
+              aboveBackToTop ? 'bottom-[62px] sm:bottom-[74px]' : 'bottom-3.5 sm:bottom-6'
             } transition-[bottom] duration-300`}
           >
             <AnimatePresence>
@@ -576,7 +576,7 @@ export default function RestaurantNoirAudioPlayer({ isActive }: RestaurantNoirAu
                   animate={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: 10, scale: 0.96 }}
                   transition={{ duration: 0.22, ease: TRIPWE_EASE }}
-                  className="mb-3 w-[320px] overflow-hidden rounded-2xl border border-amber-400/30 bg-[#0F172A]/95 p-4 text-white shadow-2xl backdrop-blur-xl sm:w-[340px]"
+                  className="mb-3 w-[calc(100vw-28px)] max-w-[335px] overflow-hidden rounded-2xl border border-amber-400/30 bg-[#0F172A]/95 p-4 text-white shadow-2xl backdrop-blur-xl sm:w-[340px]"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">

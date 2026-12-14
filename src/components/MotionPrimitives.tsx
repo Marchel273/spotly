@@ -84,10 +84,10 @@ export function BackToTopButton() {
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
           aria-label="Kembali ke atas"
           title="Kembali ke atas"
-          className="fixed bottom-6 left-6 z-40 inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white/95 px-4 py-2.5 text-xs font-bold text-[#0F172A] shadow-lg backdrop-blur-md transition hover:border-[#4F46E5]/40 hover:text-[#4F46E5]"
+          className="fixed bottom-3.5 left-3.5 z-40 inline-flex h-10 w-10 items-center justify-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white/95 text-xs font-bold text-[#0F172A] shadow-lg backdrop-blur-md transition hover:border-[#4F46E5]/40 hover:text-[#4F46E5] sm:bottom-6 sm:left-6 sm:h-auto sm:w-auto sm:px-4 sm:py-2.5"
         >
-          <ArrowUp className="h-3.5 w-3.5 text-[#4F46E5]" />
-          <span>Ke Atas</span>
+          <ArrowUp className="h-4 w-4 text-[#4F46E5] sm:h-3.5 sm:w-3.5" />
+          <span className="hidden sm:inline">Ke Atas</span>
         </motion.button>
       )}
     </AnimatePresence>
