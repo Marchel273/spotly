@@ -10,7 +10,7 @@ import {
   PlugZap,
   Trees,
   Clock,
-  Sparkles,
+  BotMessageSquare,
   Navigation,
   LocateFixed,
   Plus,
@@ -44,6 +44,7 @@ import CreateReportModal from '@/components/CreateReportModal';
 import GroupVotingWidget from '@/components/GroupVotingWidget';
 import MaiAFloatingWidget from '@/components/MaiAFloatingWidget';
 import TraiFormattedReply from '@/components/TraiFormattedReply';
+import Footer from '@/components/Footer';
 import MonitoringDashboard from '@/components/MonitoringDashboard';
 import RestaurantNoirAudioPlayer from '@/components/RestaurantNoirAudioPlayer';
 import {
@@ -608,7 +609,10 @@ export default function TripWeDashboard() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] pb-24 sm:pb-20">
+    <div
+      data-page-scope="home"
+      className="min-h-screen bg-[#F8FAFC] pb-0"
+    >
       <ScrollProgressBar />
       {/* Sticky light Navbar appears when scrolled past hero or on dedicated TRAI/Monitoring/Tentang tabs */}
       <AnimatePresence>
@@ -646,22 +650,20 @@ export default function TripWeDashboard() {
         )}
       </AnimatePresence>
 
-      <AnimatePresence mode="wait">
       {/* MAI AI DEDICATED TAB */}
       {activeTab === 'maia' ? (
         <motion.main
           key="tab-maia"
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0.9, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.3, ease: TRIPWE_EASE }}
+          transition={{ duration: 0.22, ease: TRIPWE_EASE }}
           className="mx-auto mt-20 max-w-[1380px] px-4 sm:px-6 lg:px-8"
         >
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <div className="rounded-3xl border border-[#E2E8F0] bg-gradient-to-br from-[#EEF2FF] to-white p-6 shadow-sm">
+              <div className="rounded-3xl border border-[#E2E8F0] bg-[#EEF2FF] p-6 shadow-sm">
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-bold text-[#4F46E5] shadow-2xs">
-                  <Sparkles className="h-3.5 w-3.5" />
+                  <BotMessageSquare className="h-3.5 w-3.5" />
                   Powered by Google Gemini Structured Output
                 </span>
                 <h1 className="mt-3 font-display text-2xl font-extrabold text-[#0F172A] sm:text-3xl">
@@ -734,10 +736,9 @@ export default function TripWeDashboard() {
       ) : activeTab === 'monitoring' ? (
         <motion.main
           key="tab-monitoring"
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0.9, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.3, ease: TRIPWE_EASE }}
+          transition={{ duration: 0.22, ease: TRIPWE_EASE }}
           className="pt-20"
         >
           <MonitoringDashboard
@@ -751,14 +752,13 @@ export default function TripWeDashboard() {
         /* TENTANG KAMI TAB */
         <motion.main
           key="tab-tentang"
-          initial={{ opacity: 0, y: 12 }}
+          initial={{ opacity: 0.9, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -8 }}
-          transition={{ duration: 0.3, ease: TRIPWE_EASE }}
+          transition={{ duration: 0.22, ease: TRIPWE_EASE }}
           className="mx-auto mt-20 max-w-5xl px-4 sm:px-6 lg:px-8"
         >
           <div className="overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white shadow-sm">
-            <div className="bg-gradient-to-r from-[#EEF2FF] via-indigo-50 to-white p-8 sm:p-12">
+            <div className="bg-[#EEF2FF] p-8 sm:p-12">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-bold text-[#4F46E5] shadow-2xs">
                 <Compass className="h-3.5 w-3.5" />
                 Tentang spotly Indonesia
@@ -794,7 +794,7 @@ export default function TripWeDashboard() {
             <div className="grid grid-cols-1 gap-6 p-8 sm:grid-cols-3">
               {[
                 {
-                  icon: Sparkles,
+                  icon: BotMessageSquare,
                   title: 'TRAI AI Mood Matcher',
                   body: 'Ekstraksi niat perjalanan berbahasa Indonesia ke filter lokasi, fasilitas WFC, dan estimasi budget.',
                 },
@@ -827,14 +827,8 @@ export default function TripWeDashboard() {
           <JourneyScrollTimeline activeInviteCode={activeInviteCode} />
         </motion.main>
       ) : (
-        /* MAIN 3 DISCOVERY DASHBOARDS: LIBURAN, RESTORAN, CAFE RADAR */
-        <motion.main
-          key={`tab-${activeTab}`}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.28, ease: TRIPWE_EASE }}
-        >
+        /* MAIN 3 DISCOVERY DASHBOARDS: keep mounted cleanly so dark hero crossfades with zero white flash */
+        <main key="tab-discovery">
           <CinematicExpandingHero
             activeTab={activeTab}
             onSelectTab={(tab) => {
@@ -912,7 +906,7 @@ export default function TripWeDashboard() {
               <div className="hidden h-8 w-px bg-[#E2E8F0] lg:block" />
 
               <div className="flex flex-1 items-center gap-2.5 rounded-2xl px-3.5 py-2 hover:bg-slate-50 lg:rounded-full">
-                <Sparkles className="h-4.5 w-4.5 shrink-0 text-[#4F46E5]" />
+                <BotMessageSquare className="h-4.5 w-4.5 shrink-0 text-[#4F46E5]" />
                 <div className="min-w-0 flex-1">
                   <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
                     Mood
@@ -969,7 +963,7 @@ export default function TripWeDashboard() {
                   onClick={handleAskMaiaFromBar}
                   className="inline-flex flex-1 shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#4F46E5]/30 bg-[#EEF2FF] px-3.5 py-2.5 text-xs font-bold text-[#4F46E5] transition hover:bg-indigo-100 sm:px-4 sm:py-3 lg:flex-none"
                 >
-                  <Sparkles className="h-3.5 w-3.5" />
+                  <BotMessageSquare className="h-3.5 w-3.5" />
                   <span>Tanya TRAI</span>
                 </button>
 
@@ -999,10 +993,10 @@ export default function TripWeDashboard() {
           {/* TRAI AI Skeleton / Results Strip (when triggered from Hero Pill Search Bar or Floating Chat) */}
           {aiLoading ? (
             <section className="mx-auto mt-8 max-w-[1380px] px-4 sm:px-6 lg:px-8">
-              <div className="rounded-3xl border border-indigo-200 bg-gradient-to-br from-[#EEF2FF] via-white to-[#F8FAFC] p-6 shadow-sm">
+              <div className="rounded-3xl border border-indigo-200 bg-[#EEF2FF] p-6 shadow-sm">
                 <div className="flex items-center gap-3">
                   <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#4F46E5] text-white">
-                    <Sparkles className="h-5 w-5 animate-spin" />
+                    <BotMessageSquare className="h-5 w-5 animate-pulse" />
                   </span>
                   <div className="space-y-1.5">
                     <div className="skeleton-shimmer h-5 w-64 rounded-lg" />
@@ -1020,11 +1014,11 @@ export default function TripWeDashboard() {
                   id="maia-recommendations-strip"
                   className="mx-auto mt-8 max-w-[1380px] px-4 sm:px-6 lg:px-8"
                 >
-              <div className="rounded-3xl border border-indigo-200 bg-gradient-to-br from-[#EEF2FF] via-white to-[#F8FAFC] p-6 shadow-sm">
+              <div className="rounded-3xl border border-indigo-200 bg-[#EEF2FF] p-6 shadow-sm">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#4F46E5] text-white shadow-sm">
-                      <Sparkles className="h-5 w-5" />
+                      <BotMessageSquare className="h-5 w-5" />
                     </span>
                     <div>
                       <h2 className="font-display text-lg font-bold text-[#0F172A]">
@@ -1064,7 +1058,7 @@ export default function TripWeDashboard() {
                         />
                         <div className="min-w-0 flex-1">
                           <span className="inline-flex items-center gap-1 rounded-full bg-[#EEF2FF] px-2.5 py-0.5 text-[10px] font-bold text-[#4F46E5]">
-                            <Sparkles className="h-3 w-3" />
+                            <BotMessageSquare className="h-3 w-3" />
                             AI: {rec.mood_match_percentage || 96}% Sesuai Mood
                           </span>
                           <h3 className="mt-1 truncate font-display text-sm font-bold text-[#0F172A]">
@@ -1228,7 +1222,7 @@ export default function TripWeDashboard() {
                   <div className="flex flex-wrap items-center gap-2">
                     {[
                       { key: 'scenic_view' as const, label: 'Healing & View Bagus', icon: Mountain },
-                      { key: 'best_taste' as const, label: 'Terenak & Spesialti', icon: Sparkles },
+                      { key: 'best_taste' as const, label: 'Terenak & Spesialti', icon: Star },
                       { key: 'wifi' as const, label: 'Wi-Fi Cepat', icon: Wifi },
                       { key: 'power_outlets' as const, label: 'Banyak Colokan', icon: PlugZap },
                       { key: 'outdoor' as const, label: 'Area Outdoor', icon: Trees },
@@ -1259,7 +1253,7 @@ export default function TripWeDashboard() {
               </div>
 
               {/* Live Newly Opened Radar (Sabang - Merauke) */}
-              <div className="rounded-2xl border border-emerald-200/80 bg-gradient-to-r from-emerald-50/70 via-white to-[#EEF2FF]/60 p-5 shadow-2xs">
+              <div className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 shadow-2xs">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center gap-2.5">
                     <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-600 text-white">
@@ -1448,7 +1442,7 @@ export default function TripWeDashboard() {
                     <span className="text-xs font-bold text-[#0F172A]">Keunggulan:</span>
                     {[
                       { key: 'scenic_view' as const, label: 'Healing & View Bagus', icon: Mountain },
-                      { key: 'best_taste' as const, label: 'Terenak & Legendaris', icon: Sparkles },
+                      { key: 'best_taste' as const, label: 'Terenak & Legendaris', icon: Star },
                       { key: 'kids_area' as const, label: 'Ramah Anak', icon: Baby },
                       { key: 'group_table' as const, label: 'Meja Grup Besar', icon: Users },
                       { key: 'outdoor' as const, label: 'Taman / Outdoor', icon: Trees },
@@ -1587,7 +1581,7 @@ export default function TripWeDashboard() {
                 [
                   { id: 'all', label: 'Semua Popularitas', icon: null, count: tierCounts.all },
                   { id: 'populer', label: 'Populer', icon: TrendingUp, count: tierCounts.populer },
-                  { id: 'menengah', label: 'Favorit Lokal', icon: Sparkles, count: tierCounts.menengah },
+                  { id: 'menengah', label: 'Favorit Lokal', icon: Star, count: tierCounts.menengah },
                   {
                     id: 'kurang_populer',
                     label: 'Kurang Populer / Hidden Gem',
@@ -1749,9 +1743,21 @@ export default function TripWeDashboard() {
           </section>
 
           <JourneyScrollTimeline activeInviteCode={activeInviteCode} />
-        </motion.main>
+        </main>
       )}
-      </AnimatePresence>
+
+      <Footer
+        activeInviteCode={activeInviteCode}
+        onSelectTab={(tab) => {
+          if (tab === 'maia') {
+            setTraiModalOpen(true);
+          } else {
+            setActiveTab(tab);
+            setAiResult(null);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+        }}
+      />
 
       {/* MODALS */}
       <PlaceDetailModal
@@ -1829,7 +1835,7 @@ export default function TripWeDashboard() {
               <div className="mb-3 flex items-start justify-between gap-3 sm:mb-4 sm:gap-4">
                 <div>
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FF] px-3 py-1 text-[11px] font-bold text-[#4F46E5] sm:text-xs">
-                    <Sparkles className="h-3.5 w-3.5" />
+                    <BotMessageSquare className="h-3.5 w-3.5" />
                     TRAI AI • Asisten &amp; Ngobrol
                   </span>
                   <h2 className="mt-1.5 font-display text-base font-bold text-[#0F172A] sm:mt-2 sm:text-xl">
@@ -1879,7 +1885,7 @@ export default function TripWeDashboard() {
           >
             <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-400" />
             <span className="font-display text-xs font-bold tracking-tight sm:text-base">TRAI</span>
-            <Sparkles className="h-3.5 w-3.5 fill-emerald-400 text-emerald-400 sm:h-4.5 sm:w-4.5" />
+            <BotMessageSquare className="h-3.5 w-3.5 text-emerald-400 sm:h-4.5 sm:w-4.5" />
           </motion.button>
         )}
       </AnimatePresence>

@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Poppins } from "next/font/google";
+import RouteScrollbarManager from "@/components/RouteScrollbarManager";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -28,6 +30,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${plusJakartaSans.variable} ${poppins.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-[#F8FAFC] text-[#0F172A] font-sans selection:bg-[#EEF2FF] selection:text-[#4F46E5]">
+        <Suspense fallback={null}>
+          <RouteScrollbarManager />
+        </Suspense>
         {children}
       </body>
     </html>

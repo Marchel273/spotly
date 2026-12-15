@@ -3,7 +3,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
-  Sparkles,
+  BotMessageSquare,
   Users,
   MapPin,
   Wallet,
@@ -35,7 +35,7 @@ const FEATURES_BY_TAB: Record<
     {
       title: 'Kurasi Mood TRAI',
       description: 'TRAI AI mencocokkan destinasi dengan suasana hati, cuaca, dan gaya liburan grup.',
-      icon: Sparkles,
+      icon: BotMessageSquare,
       tint: 'bg-[#EEF2FF] text-[#4F46E5]',
     },
     {

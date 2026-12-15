@@ -3,7 +3,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { Vote, CheckCircle2, Users, Sparkles } from 'lucide-react';
+import { Vote, CheckCircle2, Users, Utensils } from 'lucide-react';
 import { TRIPWE_EASE } from '@/components/MotionPrimitives';
 import { formatRupiah } from '@/lib/format';
 import type { GroupPoll } from '@/types/tripwe';
@@ -84,7 +84,7 @@ export default function GroupVotingWidget({
                       />
                     ) : (
                       <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#EEF2FF] text-[#4F46E5]">
-                        <Sparkles className="h-5 w-5" />
+                        <Utensils className="h-5 w-5" />
                       </div>
                     )}
                     <div>

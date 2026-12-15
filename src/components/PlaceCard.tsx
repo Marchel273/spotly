@@ -13,7 +13,7 @@ import {
   PlugZap,
   Trees,
   Clock,
-  Sparkles,
+  BotMessageSquare,
   Eye,
   Images,
   UtensilsCrossed,
@@ -82,10 +82,9 @@ export default function PlaceCard({
 
   return (
     <motion.article
-      initial={{ opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.45, delay: Math.min(index % 3, 2) * 0.08, ease: TRIPWE_EASE }}
+      initial={{ opacity: 0.15, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.35, delay: Math.min(index % 3, 2) * 0.05, ease: TRIPWE_EASE }}
       whileHover={{ y: -5 }}
       className="group flex flex-col overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white shadow-xs transition-shadow duration-200 hover:border-[#4F46E5]/30 hover:shadow-xl"
     >
@@ -114,7 +113,7 @@ export default function PlaceCard({
         <span
           className={`absolute left-3.5 top-3.5 inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-bold shadow-xs backdrop-blur-sm ${badgeStyle}`}
         >
-          {badgeLabel.includes('Mood') && <Sparkles className="h-3 w-3" />}
+          {badgeLabel.includes('Mood') && <BotMessageSquare className="h-3 w-3" />}
           {badgeLabel}
         </span>
 

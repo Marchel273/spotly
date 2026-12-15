@@ -4,6 +4,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import {
+  BotMessageSquare,
   ChevronLeft,
   ChevronRight,
   Eye,
@@ -11,7 +12,6 @@ import {
   Navigation,
   Plus,
   Search,
-  Sparkles,
   Users,
   Vote,
   Wallet,
@@ -651,7 +651,7 @@ export default function ExpandingHeroSlider({
             {/* Top Auto-Advance Progress Indicator */}
             <div className="absolute left-0 right-0 top-0 z-30 h-[3.5px] bg-white/40">
               <div
-                className="h-full bg-gradient-to-r from-[#4F46E5] via-indigo-500 to-emerald-400 transition-[width] duration-75 ease-linear"
+                className="h-full bg-[#4F46E5] transition-[width] duration-75 ease-linear"
                 style={{ width: `${progressPercent}%` }}
               />
             </div>
@@ -750,7 +750,7 @@ export default function ExpandingHeroSlider({
                       <span>{activeSlide.location}</span>
                     </span>
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50/95 px-3 py-1.5 text-[11px] font-bold text-emerald-700 shadow-2xs">
-                      <Sparkles className="h-3 w-3" />
+                      <BotMessageSquare className="h-3 w-3" />
                       <span>{activeSlide.badge}</span>
                     </span>
                   </motion.div>
@@ -1054,7 +1054,7 @@ export default function ExpandingHeroSlider({
 
             {/* Segment 2: Mood */}
             <div className="flex flex-1 items-center gap-2.5 rounded-2xl px-3.5 py-2 hover:bg-slate-50 lg:rounded-full">
-              <Sparkles className="h-4.5 w-4.5 shrink-0 text-[#4F46E5]" />
+              <BotMessageSquare className="h-4.5 w-4.5 shrink-0 text-[#4F46E5]" />
               <div className="min-w-0 flex-1">
                 <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   {config.searchDefaults.segment2Label}
@@ -1101,7 +1101,7 @@ export default function ExpandingHeroSlider({
                 className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-[#4F46E5]/30 bg-[#EEF2FF] px-4 py-3 text-xs font-bold text-[#4F46E5] transition hover:bg-indigo-100"
                 title="Cocokkan input di atas dengan TRAI AI"
               >
-                <Sparkles className="h-3.5 w-3.5" />
+                <BotMessageSquare className="h-3.5 w-3.5" />
                 <span>Tanya TRAI</span>
               </button>
 

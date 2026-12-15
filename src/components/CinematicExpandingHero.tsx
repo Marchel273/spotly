@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { AnimatePresence, LayoutGroup, motion } from 'framer-motion';
 import {
   Bookmark,
+  BotMessageSquare,
   ChevronLeft,
   ChevronRight,
   Eye,
@@ -13,7 +14,6 @@ import {
   Megaphone,
   Plus,
   Search,
-  Sparkles,
   User,
   Vote,
 } from 'lucide-react';
@@ -72,16 +72,20 @@ export default function CinematicExpandingHero({
   const tabKey = activeTab === 'restoran' ? 'restoran' : activeTab === 'cafe' ? 'cafe' : 'liburan';
   const slides = CINEMATIC_SLIDES_BY_TAB[tabKey];
 
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [indicesByTab, setIndicesByTab] = useState<Record<'liburan' | 'restoran' | 'cafe', number>>({
+    liburan: 0,
+    restoran: 0,
+    cafe: 0,
+  });
   const [prevSlide, setPrevSlide] = useState<CinematicSlide>(slides[0]);
   const [elapsedMs, setElapsedMs] = useState(0);
   const [isHovered, setIsHovered] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [draftName, setDraftName] = useState(nickname);
 
-  const safeIndex = activeIndex % slides.length;
+  const safeIndex = (indicesByTab[tabKey] ?? 0) % slides.length;
   const activeSlide = slides[safeIndex];
-  const safePrevSlide = slides.some((s) => s.id === prevSlide.id) ? prevSlide : activeSlide;
+  const safePrevSlide = prevSlide || activeSlide;
 
   const queueSlides = useMemo(
     () => [1, 2, 3].map((offset) => slides[(safeIndex + offset) % slides.length]),
@@ -91,10 +95,11 @@ export default function CinematicExpandingHero({
   const goToIndex = useCallback(
     (nextIndex: number) => {
       setPrevSlide(slides[safeIndex]);
-      setActiveIndex(((nextIndex % slides.length) + slides.length) % slides.length);
+      const normalized = ((nextIndex % slides.length) + slides.length) % slides.length;
+      setIndicesByTab((prev) => ({ ...prev, [tabKey]: normalized }));
       setElapsedMs(0);
     },
-    [safeIndex, slides]
+    [safeIndex, slides, tabKey]
   );
 
   const handleNext = useCallback(() => {
@@ -112,14 +117,17 @@ export default function CinematicExpandingHero({
       setElapsedMs((prev) => {
         if (prev + 60 >= SLIDE_DURATION_MS) {
           setPrevSlide(slides[safeIndex]);
-          setActiveIndex((idx) => (idx + 1) % slides.length);
+          setIndicesByTab((prevIdx) => ({
+            ...prevIdx,
+            [tabKey]: ((prevIdx[tabKey] ?? 0) + 1) % slides.length,
+          }));
           return 0;
         }
         return prev + 60;
       });
     }, 60);
     return () => clearInterval(timer);
-  }, [isHovered, isModalOpen, safeIndex, slides]);
+  }, [isHovered, isModalOpen, safeIndex, slides, tabKey]);
 
   const progressPercent = Math.min(100, (elapsedMs / SLIDE_DURATION_MS) * 100);
   const ctaPillLabel =
@@ -143,17 +151,27 @@ export default function CinematicExpandingHero({
         />
       </div>
 
-      {/* Preload next queued slide textures silently */}
+      {/* Preload next queued slides & lead slides of all tabs silently */}
       <div className="pointer-events-none absolute h-0 w-0 overflow-hidden opacity-0" aria-hidden="true">
         {queueSlides.map((s) => (
           <Image key={`preload-${tabKey}-${s.id}`} src={s.image} alt="" width={32} height={32} priority />
         ))}
+        {(['liburan', 'restoran', 'cafe'] as const).map((k) => (
+          <Image
+            key={`preload-lead-${k}`}
+            src={CINEMATIC_SLIDES_BY_TAB[k][0].image}
+            alt=""
+            width={32}
+            height={32}
+            priority
+          />
+        ))}
       </div>
 
-      <LayoutGroup id={`cinematic-hero-${tabKey}`}>
-        {/* 2. FULL-BLEED CINEMATIC BACKGROUND + MORPHING EXPAND */}
-        <div className="absolute inset-0 z-0">
-          {/* Stable previous slide base so background never flashes blank during morph */}
+      <LayoutGroup id="cinematic-hero">
+        {/* 2. FULL-BLEED CINEMATIC BACKGROUND + SMOOTH DARK CROSSFADE */}
+        <div className="absolute inset-0 z-0 bg-slate-950">
+          {/* Stable previous slide base so background never flashes blank or white during switch */}
           <Image
             src={safePrevSlide.image}
             alt=""
@@ -162,21 +180,26 @@ export default function CinematicExpandingHero({
             className="object-cover object-center"
           />
 
-          {/* Active slide expands smoothly via shared layoutId */}
-          <motion.div
-            key={`${tabKey}-bg-${activeSlide.id}`}
-            layoutId={`cinematic-card-${tabKey}-${activeSlide.id}`}
-            transition={{ type: 'spring', stiffness: 210, damping: 28, mass: 0.9 }}
-            className="absolute inset-0 z-[1] overflow-hidden"
-          >
-            <Image
-              src={activeSlide.image}
-              alt={`${activeSlide.line1} ${activeSlide.line2}`}
-              fill
-              priority
-              className="object-cover object-center"
-            />
-          </motion.div>
+          {/* Active slide expands or crossfades smoothly over dark slate base */}
+          <AnimatePresence initial={false}>
+            <motion.div
+              key={`${tabKey}-bg-${activeSlide.id}`}
+              layoutId={`cinematic-card-${tabKey}-${activeSlide.id}`}
+              initial={{ opacity: 0.15 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.45, ease: TRIPWE_EASE }}
+              className="absolute inset-0 z-[1] overflow-hidden"
+            >
+              <Image
+                src={activeSlide.image}
+                alt={`${activeSlide.line1} ${activeSlide.line2}`}
+                fill
+                priority
+                className="object-cover object-center"
+              />
+            </motion.div>
+          </AnimatePresence>
 
           {/* Dark Left Cinematic Gradient & Subtle Top/Bottom Vignette */}
           <div className="pointer-events-none absolute inset-0 z-[2] bg-gradient-to-r from-black/75 via-black/35 to-black/15" />
@@ -190,8 +213,10 @@ export default function CinematicExpandingHero({
           <button
             type="button"
             onClick={() => {
+              setPrevSlide(activeSlide);
+              setIndicesByTab((prevIdx) => ({ ...prevIdx, liburan: 0 }));
+              setElapsedMs(0);
               onSelectTab('liburan');
-              goToIndex(0);
             }}
             aria-label="spotly Beranda"
             className="group flex shrink-0 items-center text-left focus:outline-none"
@@ -222,14 +247,12 @@ export default function CinematicExpandingHero({
                     } else if (item.id === 'monitoring') {
                       onSelectTab('monitoring');
                     } else {
-                      onSelectTab(item.id);
-                      setActiveIndex(0);
-                      setPrevSlide(
-                        CINEMATIC_SLIDES_BY_TAB[
-                          item.id === 'restoran' ? 'restoran' : item.id === 'cafe' ? 'cafe' : 'liburan'
-                        ][0]
-                      );
+                      const nextKey =
+                        item.id === 'restoran' ? 'restoran' : item.id === 'cafe' ? 'cafe' : 'liburan';
+                      setPrevSlide(activeSlide);
+                      setIndicesByTab((prevIdx) => ({ ...prevIdx, [nextKey]: 0 }));
                       setElapsedMs(0);
+                      onSelectTab(item.id);
                     }
                   }}
                   className={`relative flex shrink-0 items-center gap-1.5 py-2 text-[11px] font-bold uppercase tracking-[0.2em] transition-colors ${
@@ -243,7 +266,7 @@ export default function CinematicExpandingHero({
                       transition={{ type: 'spring', stiffness: 420, damping: 34 }}
                     />
                   )}
-                  {item.id === 'maia' && <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" />}
+                  {item.id === 'maia' && <BotMessageSquare className="h-3.5 w-3.5 text-[#F59E0B]" />}
                   <span>{item.label}</span>
                 </button>
               );
@@ -356,8 +379,12 @@ export default function CinematicExpandingHero({
                   if (item.id === 'maia') onOpenTraiModal();
                   else if (item.id === 'monitoring') onSelectTab('monitoring');
                   else {
+                    const nextKey =
+                      item.id === 'restoran' ? 'restoran' : item.id === 'cafe' ? 'cafe' : 'liburan';
+                    setPrevSlide(activeSlide);
+                    setIndicesByTab((prevIdx) => ({ ...prevIdx, [nextKey]: 0 }));
+                    setElapsedMs(0);
                     onSelectTab(item.id);
-                    setActiveIndex(0);
                   }
                 }}
                 className={`shrink-0 rounded-full px-2.5 py-1 text-[9.5px] font-bold uppercase tracking-[0.1em] backdrop-blur-md transition ${

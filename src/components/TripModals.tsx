@@ -13,7 +13,7 @@ import {
   Heart,
   Trash2,
   Calendar,
-  Sparkles,
+  BotMessageSquare,
   ArrowRight,
   ChevronLeft,
   ChevronRight,
@@ -192,10 +192,10 @@ export function PlaceDetailModal({
           <p className="mt-4 text-sm leading-relaxed text-slate-600">{place.description}</p>
 
           {place.why_visit && place.why_visit.length > 0 && (
-            <div className="mt-4 rounded-2xl border border-indigo-200/80 bg-gradient-to-br from-[#EEF2FF]/90 via-white to-[#F8FAFC] p-4">
+            <div className="mt-4 rounded-2xl border border-indigo-200/80 bg-[#EEF2FF] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Sparkles className="h-4 w-4 text-[#4F46E5]" />
+                  <BotMessageSquare className="h-4 w-4 text-[#4F46E5]" />
                   <h3 className="font-display text-sm font-bold text-[#0F172A]">
                     Kenapa Tempat Ini Layak Dikunjungi
                   </h3>
@@ -225,7 +225,7 @@ export function PlaceDetailModal({
           )}
 
           {place.menu_highlights && place.menu_highlights.length > 0 && (
-            <div className="mt-4 rounded-2xl border border-amber-200/80 bg-gradient-to-br from-amber-50/80 via-white to-[#F8FAFC] p-4">
+            <div className="mt-4 rounded-2xl border border-amber-200/80 bg-amber-50 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <UtensilsCrossed className="h-4 w-4 text-amber-700" />
@@ -543,7 +543,7 @@ export function CreateTripModal({
         <div className="flex items-start justify-between">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FF] px-3 py-1 text-xs font-bold text-[#4F46E5]">
-              <Sparkles className="h-3.5 w-3.5" />
+              <BotMessageSquare className="h-3.5 w-3.5" />
               Workspace Kolaboratif Real-Time
             </span>
             <h2 className="mt-2 font-display text-xl font-bold text-[#0F172A]">

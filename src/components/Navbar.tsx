@@ -4,8 +4,8 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 import {
+  BotMessageSquare,
   Heart,
-  Sparkles,
   Plus,
   Vote,
   Megaphone,
@@ -95,7 +95,7 @@ export default function Navbar({
                     : 'font-medium text-slate-600 hover:text-[#0F172A]'
                 }`}
               >
-                {item.id === 'maia' && <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#4F46E5]" />}
+                {item.id === 'maia' && <BotMessageSquare className="h-3.5 w-3.5 shrink-0 text-[#4F46E5]" />}
                 <span>{item.label}</span>
                 {item.id === 'cafe' && newSpotsCount > 0 && (
                   <span className="ml-0.5 hidden shrink-0 rounded-full bg-[#EEF2FF] px-1.5 py-0.5 text-[10px] font-bold text-[#4F46E5] 2xl:inline-block">
@@ -153,7 +153,7 @@ export default function Navbar({
               className="flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white p-0.5 transition hover:border-slate-300 sm:py-1 sm:pl-1 sm:pr-3"
               title="Ubah nama panggilan kolaborasi (Guest Mode)"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-[#4F46E5] to-indigo-600 text-xs font-bold text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#4F46E5] text-xs font-bold text-white">
                 {initials || 'M'}
               </span>
               <span className="hidden max-w-[96px] truncate text-xs font-semibold text-[#0F172A] sm:block">

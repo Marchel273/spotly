@@ -580,7 +580,7 @@ export default function RestaurantNoirAudioPlayer({ isActive }: RestaurantNoirAu
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-500 to-amber-700 shadow-lg ring-2 ring-amber-400/40">
+                      <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-amber-500 shadow-lg ring-2 ring-amber-400/40">
                         <Disc3
                           className={`h-6 w-6 text-slate-950 ${
                             isPlaying && !prefs.muted ? 'animate-spin' : ''
@@ -714,7 +714,7 @@ export default function RestaurantNoirAudioPlayer({ isActive }: RestaurantNoirAu
                 onClick={handleTogglePlay}
                 aria-label={isPlaying ? 'Jeda Backsound Restoran' : 'Putar Backsound Restoran'}
                 title={isPlaying ? 'Jeda Backsound' : 'Putar One More Drink? 1940s Noir Jazz'}
-                className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-slate-950 shadow-md transition hover:scale-105 active:scale-95"
+                className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-500 text-slate-950 shadow-md transition hover:scale-105 active:scale-95"
               >
                 {isPlaying ? (
                   <Pause className="h-4 w-4 fill-slate-950" />

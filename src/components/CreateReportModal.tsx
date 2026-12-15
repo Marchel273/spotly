@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { X, Sparkles, MapPin, Wifi, PlugZap, Trees, Clock, Baby, Utensils } from 'lucide-react';
+import { X, Compass, MapPin, Wifi, PlugZap, Trees, Clock, Baby, Utensils } from 'lucide-react';
 import type { Place, PlaceCategory } from '@/types/tripwe';
 
 interface CreateReportModalProps {
@@ -122,7 +122,7 @@ export default function CreateReportModal({
         <div className="flex items-start justify-between gap-4">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#EEF2FF] px-3 py-1 text-xs font-bold text-[#4F46E5]">
-              <Sparkles className="h-3.5 w-3.5" />
+              <Compass className="h-3.5 w-3.5" />
               Radar Komunitas Sabang – Merauke
             </span>
             <h2 className="mt-2 font-display text-xl font-bold text-[#0F172A]">

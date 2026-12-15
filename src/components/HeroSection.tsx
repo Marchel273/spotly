@@ -5,7 +5,7 @@ import Image from 'next/image';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import {
   MapPin,
-  Sparkles,
+  BotMessageSquare,
   Wallet,
   Search,
   Navigation,
@@ -178,7 +178,7 @@ export default function HeroSection({
                   onClick={onOpenTrai}
                   className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-1.5 text-[#4F46E5] shadow-2xs transition hover:bg-[#EEF2FF]"
                 >
-                  <Sparkles className="h-3.5 w-3.5 text-[#4F46E5]" />
+                  <BotMessageSquare className="h-3.5 w-3.5 text-[#4F46E5]" />
                   <span>98% Akurasi Mood TRAI AI</span>
                 </motion.button>
                 <span className="inline-flex items-center gap-1.5 rounded-full bg-white/85 px-3.5 py-1.5 shadow-2xs">
@@ -277,7 +277,7 @@ export default function HeroSection({
 
             {/* Segment 2: Mood / Vibe */}
             <div className="flex flex-1 items-center gap-2.5 rounded-2xl px-3.5 py-2 hover:bg-slate-50 lg:rounded-full">
-              <Sparkles className="h-4.5 w-4.5 shrink-0 text-[#4F46E5]" />
+              <BotMessageSquare className="h-4.5 w-4.5 shrink-0 text-[#4F46E5]" />
               <div className="min-w-0 flex-1">
                 <span className="block text-[10px] font-bold uppercase tracking-wider text-slate-400">
                   Mood &amp; Suasana
@@ -323,7 +323,7 @@ export default function HeroSection({
                 className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#4F46E5]/30 bg-[#EEF2FF] px-4 py-3 text-xs font-bold text-[#4F46E5] transition hover:bg-indigo-100"
                 title="Cocokkan input di atas dengan TRAI AI"
               >
-                <Sparkles className="h-3.5 w-3.5" />
+                <BotMessageSquare className="h-3.5 w-3.5" />
                 <span>Tanya TRAI</span>
               </button>
 

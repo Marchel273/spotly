@@ -19,13 +19,14 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   background-color: #F8FAFC;
   color: #0F172A;
   font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .font-display {
@@ -59,20 +60,66 @@ body {
   animation: tripwe-shimmer 1.6s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
-/* Custom scrollbar for collaborative columns */
-.tripwe-scroll::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+/* Custom stylish scrollbar exclusively for the main Home page (/) */
+@supports not selector(::-webkit-scrollbar) {
+  html[data-route-scope="home"],
+  html:has([data-page-scope="home"]) {
+    scrollbar-width: thin;
+    scrollbar-color: #4F46E5 #EEF2FF;
+  }
 }
-.tripwe-scroll::-webkit-scrollbar-track {
-  background: transparent;
+
+html[data-route-scope="home"]::-webkit-scrollbar,
+html:has([data-page-scope="home"])::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
 }
-.tripwe-scroll::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+
+html[data-route-scope="home"]::-webkit-scrollbar-track,
+html:has([data-page-scope="home"])::-webkit-scrollbar-track {
+  background: #EEF2FF;
+}
+
+html[data-route-scope="home"]::-webkit-scrollbar-thumb,
+html:has([data-page-scope="home"])::-webkit-scrollbar-thumb {
+  background: #4F46E5;
   border-radius: 9999px;
+  border: 2px solid #EEF2FF;
 }
-.tripwe-scroll::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+
+html[data-route-scope="home"]::-webkit-scrollbar-thumb:hover,
+html:has([data-page-scope="home"])::-webkit-scrollbar-thumb:hover {
+  background: #3730A3;
+}
+
+/* Hide root scrollbar on all non-home routes while keeping scroll functional */
+html[data-route-scope="subpage"],
+html:has([data-page-scope="subpage"]) {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html[data-route-scope="subpage"]::-webkit-scrollbar,
+html:has([data-page-scope="subpage"])::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Hide all inner panel/list/modal scrollbars while keeping scrolling functional */
+body,
+body *,
+.tripwe-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+body::-webkit-scrollbar,
+body *::-webkit-scrollbar,
+.tripwe-scroll::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
 }
 
 .no-scrollbar {

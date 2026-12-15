@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import {
+  BotMessageSquare,
   ChevronDown,
   ChevronLeft,
   ChevronUp,
@@ -13,7 +14,6 @@ import {
   Plus,
   RotateCcw,
   Send,
-  Sparkles,
   Star,
   Volume2,
   VolumeX,
@@ -326,8 +326,8 @@ export default function MaiAFloatingWidget({
         className="group ml-auto flex items-center gap-2.5 rounded-full border border-white/70 bg-white/95 px-4 py-2.5 shadow-xl shadow-indigo-950/15 backdrop-blur-md transition-all hover:scale-105 hover:bg-white"
         aria-label="Buka asisten TRAI AI"
       >
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-linear-to-br from-[#4F46E5] to-indigo-700 text-white shadow-sm">
-          <Sparkles className="h-3.5 w-3.5" />
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#4F46E5] text-white shadow-sm">
+          <BotMessageSquare className="h-3.5 w-3.5" />
         </span>
         <span className="text-sm font-bold text-[#0F172A]">TRAI</span>
         <span className="flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
@@ -363,8 +363,8 @@ export default function MaiAFloatingWidget({
               <ChevronLeft className="h-4 w-4" />
             </button>
           )}
-          <div className="relative flex h-8 w-8 items-center justify-center rounded-full bg-linear-to-br from-[#4F46E5] to-indigo-700 text-white shadow-sm">
-            <Sparkles className="h-4 w-4" />
+          <div className="relative flex h-8 w-8 items-center justify-center rounded-full bg-[#4F46E5] text-white shadow-sm">
+            <BotMessageSquare className="h-4 w-4" />
             <span className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full border-2 border-white bg-emerald-500" />
           </div>
           <div>
@@ -434,7 +434,7 @@ export default function MaiAFloatingWidget({
         {/* Initial Welcome Bubble */}
         <div className="flex items-start gap-2.5">
           <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-[#4F46E5]">
-            <Sparkles className="h-3.5 w-3.5" />
+            <BotMessageSquare className="h-3.5 w-3.5" />
           </div>
           <div className="flex-1 rounded-2xl rounded-tl-xs border border-indigo-100 bg-white p-3 shadow-2xs">
             <div className="mb-1 flex items-center justify-between gap-2">
@@ -496,7 +496,7 @@ export default function MaiAFloatingWidget({
           return (
             <div key={msg.id} className="flex items-start gap-2.5">
               <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-[#4F46E5]">
-                <Sparkles className="h-3.5 w-3.5" />
+                <BotMessageSquare className="h-3.5 w-3.5" />
               </div>
               <div className="min-w-0 flex-1 space-y-2 rounded-2xl rounded-tl-xs border border-indigo-100 bg-white p-3 shadow-2xs">
                 <div className="flex items-center justify-between gap-2">
@@ -627,7 +627,7 @@ export default function MaiAFloatingWidget({
         {loading && (
           <div className="flex items-start gap-2.5">
             <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-indigo-100 text-[#4F46E5]">
-              <Sparkles className="h-3.5 w-3.5 animate-pulse" />
+              <BotMessageSquare className="h-3.5 w-3.5 animate-pulse" />
             </div>
             <div className="flex items-center gap-2 rounded-2xl rounded-tl-xs border border-indigo-100 bg-white px-3.5 py-2.5 text-xs font-medium text-slate-500 shadow-2xs">
               <span className="flex gap-1">

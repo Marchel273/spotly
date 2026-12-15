@@ -14,7 +14,6 @@ import {
   Plus,
   RefreshCw,
   Search,
-  Sparkles,
   Utensils,
 } from 'lucide-react';
 import { PlaceGridSkeleton } from '@/components/SkeletonLoaders';
@@ -143,7 +142,7 @@ export default function MonitoringDashboard({
   return (
     <div className="mx-auto mt-6 max-w-[1380px] space-y-8 px-4 sm:px-6 lg:px-8">
       {/* Header Banner */}
-      <div className="rounded-3xl border border-[#E2E8F0] bg-gradient-to-br from-[#EEF2FF] via-white to-[#F8FAFC] p-6 shadow-sm sm:p-8">
+      <div className="rounded-3xl border border-[#E2E8F0] bg-[#EEF2FF] p-6 shadow-sm sm:p-8">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1 text-xs font-bold text-[#4F46E5] shadow-2xs">
@@ -356,7 +355,7 @@ export default function MonitoringDashboard({
                 }`}
               >
                 {p.id === 'populer' && <Flame className="h-3 w-3" />}
-                {p.id === 'kurang_populer' && <Sparkles className="h-3 w-3" />}
+                {p.id === 'kurang_populer' && <Compass className="h-3 w-3" />}
                 <span>{p.label}</span>
               </button>
             ))}

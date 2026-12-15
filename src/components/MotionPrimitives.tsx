@@ -12,9 +12,9 @@ import {
 import {
   ArrowUp,
   ArrowRight,
+  BotMessageSquare,
   MapPin,
   Navigation,
-  Sparkles,
   Users,
   Wallet,
 } from 'lucide-react';
@@ -32,7 +32,7 @@ export function ScrollProgressBar() {
   return (
     <motion.div
       style={{ scaleX }}
-      className="fixed left-0 right-0 top-0 z-50 h-[3px] origin-left bg-gradient-to-r from-[#4F46E5] via-sky-500 to-emerald-400"
+      className="fixed left-0 right-0 top-0 z-50 h-[3px] origin-left bg-[#4F46E5]"
       aria-hidden="true"
     />
   );
@@ -49,10 +49,10 @@ export function ScrollReveal({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 24 }}
+      initial={{ opacity: 0.15, y: 14 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.12 }}
-      transition={{ duration: 0.55, delay, ease: TRIPWE_EASE }}
+      viewport={{ once: true, amount: 0.02 }}
+      transition={{ duration: 0.4, delay, ease: TRIPWE_EASE }}
       className={className}
     >
       {children}
@@ -102,7 +102,7 @@ const TIMELINE_STEPS = [
     description:
       'Ketik suasana hati seperti "kafe WFC adem di Jogja di bawah 50rb" dan Gemini Structured Output langsung menyaring lokasi, fasilitas, dan match score.',
     badge: '99% Mood Match',
-    icon: Sparkles,
+    icon: BotMessageSquare,
     tint: 'bg-[#EEF2FF] text-[#4F46E5]',
   },
   {
@@ -160,7 +160,7 @@ export function JourneyScrollTimeline({
       aria-label="Timeline Perjalanan Pintar spotly"
       className="mx-auto mt-16 max-w-[1380px] px-4 sm:px-6 lg:px-8"
     >
-      <div className="relative overflow-hidden rounded-[28px] border border-[#E2E8F0] bg-gradient-to-br from-white via-[#F8FAFC] to-[#EEF2FF]/70 p-6 shadow-xs sm:p-10">
+      <div className="relative overflow-hidden rounded-[28px] border border-[#E2E8F0] bg-white p-6 shadow-xs sm:p-10">
         {/* Header */}
         <ScrollReveal className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div>
@@ -188,7 +188,7 @@ export function JourneyScrollTimeline({
           <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
             <motion.div
               style={{ scaleX: lineScaleX }}
-              className="h-full w-full origin-left rounded-full bg-gradient-to-r from-[#4F46E5] via-sky-500 to-emerald-500"
+              className="h-full w-full origin-left rounded-full bg-[#4F46E5]"
             />
           </div>
         </div>
@@ -198,7 +198,7 @@ export function JourneyScrollTimeline({
           <div className="absolute bottom-4 left-5 top-4 w-1 overflow-hidden rounded-full bg-slate-200/80 lg:hidden">
             <motion.div
               style={{ scaleY: lineScaleY }}
-              className="h-full w-full origin-top rounded-full bg-gradient-to-b from-[#4F46E5] via-sky-500 to-emerald-500"
+              className="h-full w-full origin-top rounded-full bg-[#4F46E5]"
             />
           </div>
 

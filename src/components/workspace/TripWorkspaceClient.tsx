@@ -11,6 +11,7 @@ import { move } from '@dnd-kit/helpers';
 import {
   ArrowLeft,
   ArrowRight,
+  BotMessageSquare,
   Calendar,
   Check,
   CheckCircle2,
@@ -22,7 +23,6 @@ import {
   Plus,
   Send,
   Share2,
-  Sparkles,
   ThumbsUp,
   Trash2,
   UserPlus,
@@ -31,6 +31,7 @@ import {
   X,
 } from 'lucide-react';
 import SpotlyLogo from '@/components/SpotlyLogo';
+import Footer from '@/components/Footer';
 import { ScrollProgressBar, TRIPWE_EASE } from '@/components/MotionPrimitives';
 import { WorkspaceSkeleton } from '@/components/SkeletonLoaders';
 import { SEED_PLACES } from '@/data/seedPlaces';
@@ -59,7 +60,7 @@ const RouteMap = dynamic(() => import('@/components/workspace/RouteMap'), {
         <div className="skeleton-shimmer h-4 w-40 rounded-lg" />
         <div className="skeleton-shimmer h-6 w-24 rounded-full" />
       </div>
-      <div className="skeleton-shimmer h-[420px] w-full" />
+      <div className="skeleton-shimmer h-[320px] w-full sm:h-[360px] lg:h-[420px]" />
       <div className="space-y-2 border-t border-[#E2E8F0] p-3.5">
         <div className="skeleton-shimmer h-8 w-full rounded-xl" />
         <div className="skeleton-shimmer h-8 w-full rounded-xl" />
@@ -123,7 +124,7 @@ function DroppableDayTab({
       ref={ref}
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition ${
+      className={`inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-bold transition ${
         isDropTarget
           ? 'bg-emerald-600 text-white ring-2 ring-emerald-300'
           : isActive
@@ -210,7 +211,7 @@ function WishlistSortableCard({
               {item.place_snapshot.category}
             </span>
             <span className="inline-flex items-center gap-0.5 rounded-full bg-[#EEF2FF] px-2 py-0.5 text-[10px] font-bold text-[#4F46E5]">
-              <Sparkles className="h-2.5 w-2.5" />
+              <BotMessageSquare className="h-2.5 w-2.5" />
               AI: {item.ai_mood_score}% Mood <span className="capitalize">{primaryMood}</span>
             </span>
           </div>
@@ -298,7 +299,7 @@ function WishlistSortableCard({
       )}
 
       {/* Comment Input & Quick Add to Active Day */}
-      <div className="mt-2.5 flex items-center gap-2">
+      <div className="mt-2.5 flex flex-wrap items-center gap-2 sm:flex-nowrap">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -306,7 +307,7 @@ function WishlistSortableCard({
             onAddComment(item.id, commentText);
             setCommentText('');
           }}
-          className="flex flex-1 items-center gap-1 rounded-full border border-[#E2E8F0] bg-white px-2.5 py-1"
+          className="flex min-w-[160px] flex-1 items-center gap-1 rounded-full border border-[#E2E8F0] bg-white px-2.5 py-1.5"
         >
           <input
             type="text"
@@ -324,24 +325,26 @@ function WishlistSortableCard({
           </button>
         </form>
 
-        <button
-          type="button"
-          onClick={() => onQuickSchedule(item.id)}
-          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#0F172A] px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-slate-800"
-          title={`Masukkan ke Day ${activeDayNumber}`}
-        >
-          <span>Day {activeDayNumber}</span>
-          <ArrowRight className="h-3 w-3" />
-        </button>
+        <div className="flex shrink-0 items-center gap-1">
+          <button
+            type="button"
+            onClick={() => onQuickSchedule(item.id)}
+            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#0F172A] px-3 py-1.5 text-[10px] font-semibold text-white hover:bg-slate-800"
+            title={`Masukkan ke Day ${activeDayNumber}`}
+          >
+            <span>Day {activeDayNumber}</span>
+            <ArrowRight className="h-3 w-3" />
+          </button>
 
-        <button
-          type="button"
-          onClick={() => onRemoveItem(item.id)}
-          className="rounded-full p-1 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
-          aria-label="Hapus item"
-        >
-          <Trash2 className="h-3.5 w-3.5" />
-        </button>
+          <button
+            type="button"
+            onClick={() => onRemoveItem(item.id)}
+            className="rounded-full p-1.5 text-slate-400 hover:bg-rose-50 hover:text-rose-600"
+            aria-label="Hapus item"
+          >
+            <Trash2 className="h-3.5 w-3.5" />
+          </button>
+        </div>
       </div>
     </div>
   );
@@ -382,15 +385,16 @@ function ScheduledSortableCard({
   return (
     <div
       ref={ref}
-      className={`rounded-2xl border bg-white p-4 shadow-2xs transition ${
+      className={`rounded-2xl border bg-white p-3.5 shadow-2xs transition ${
         isDragging ? 'opacity-45 border-[#4F46E5]' : 'border-[#E2E8F0] hover:border-[#4F46E5]/35'
       }`}
     >
-      <div className="flex items-start gap-3">
+      {/* Top Header Row: Grip + Number + Title + Wishlist Pill */}
+      <div className="flex items-start gap-2">
         <button
           ref={handleRef}
           type="button"
-          className="mt-1 cursor-grab text-slate-400 hover:text-[#4F46E5] active:cursor-grabbing"
+          className="mt-1 shrink-0 cursor-grab text-slate-400 hover:text-[#4F46E5] active:cursor-grabbing"
           aria-label="Geser urutan aktivitas"
         >
           <GripVertical className="h-4 w-4" />
@@ -401,71 +405,74 @@ function ScheduledSortableCard({
         </span>
 
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h4 className="font-display text-sm font-bold text-[#0F172A]">
-              {item.place_snapshot.name}
-            </h4>
-            <button
-              type="button"
-              onClick={() => onMoveToWishlist(item.id)}
-              className="rounded-full border border-[#E2E8F0] px-2 py-0.5 text-[10px] font-semibold text-slate-500 hover:bg-slate-50"
-            >
-              ← Wishlist
-            </button>
-          </div>
-
-          <p className="mt-0.5 text-[11px] text-slate-500">
+          <h4 className="font-display text-sm font-bold leading-snug text-[#0F172A]">
+            {item.place_snapshot.name}
+          </h4>
+          <p className="mt-0.5 text-[11px] capitalize text-slate-500">
             {item.place_snapshot.city} • {item.place_snapshot.category}
           </p>
-
-          {/* Time slot + Cost split controls */}
-          <div className="mt-3 flex flex-wrap items-center gap-2">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1">
-              <Clock className="h-3 w-3 text-[#4F46E5]" />
-              <input
-                type="text"
-                value={item.time_slot}
-                onChange={(e) => onUpdateTimeSlot(item.id, e.target.value)}
-                aria-label="Slot Waktu"
-                className="tabular-nums w-[95px] bg-transparent text-[11px] font-bold text-[#0F172A] focus:outline-none"
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={() => onToggleCostType(item.id)}
-              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold transition ${
-                item.cost_type === 'shared'
-                  ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                  : 'bg-[#EEF2FF] text-[#4F46E5] border border-indigo-200'
-              }`}
-              title="Klik untuk tukar Individual vs Shared"
-            >
-              <span>{item.cost_type === 'shared' ? 'Shared (Patungan)' : 'Individual'}</span>
-            </button>
-
-            <div className="ml-auto flex items-center gap-1 text-right">
-              <span className="text-[10px] text-slate-400">Rp</span>
-              <input
-                type="number"
-                step={5000}
-                min={0}
-                value={item.estimated_cost}
-                onChange={(e) => onUpdateCost(item.id, Number(e.target.value) || 0)}
-                aria-label="Estimasi biaya"
-                className="tabular-nums w-20 rounded-lg border border-[#E2E8F0] px-1.5 py-0.5 text-right text-xs font-bold text-[#0F172A] focus:border-[#4F46E5] focus:outline-none"
-              />
-            </div>
-          </div>
-
-          <div className="mt-2 flex items-center justify-between text-[11px] text-slate-500">
-            <span className="truncate">{item.notes || 'Siap berangkat bersama'}</span>
-            <span className="tabular-nums shrink-0 font-bold text-[#0F172A]">
-              {formatRupiah(perPerson)} / org
-            </span>
-          </div>
         </div>
+
+        <button
+          type="button"
+          onClick={() => onMoveToWishlist(item.id)}
+          className="shrink-0 whitespace-nowrap rounded-full border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1 text-[10px] font-semibold text-slate-600 hover:bg-slate-100"
+        >
+          ← Wishlist
+        </button>
       </div>
+
+      {/* Full-Width Symmetrical Time Slot + Cost Type Row */}
+      <div className="mt-3 grid grid-cols-2 gap-2">
+        <div className="flex items-center gap-1.5 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-1.5">
+          <Clock className="h-3.5 w-3.5 shrink-0 text-[#4F46E5]" />
+          <input
+            type="text"
+            value={item.time_slot}
+            onChange={(e) => onUpdateTimeSlot(item.id, e.target.value)}
+            aria-label="Slot Waktu"
+            className="tabular-nums w-full min-w-0 bg-transparent text-[11px] font-bold text-[#0F172A] focus:outline-none"
+          />
+        </div>
+
+        <button
+          type="button"
+          onClick={() => onToggleCostType(item.id)}
+          className={`flex items-center justify-center gap-1 rounded-xl border px-2.5 py-1.5 text-[11px] font-bold transition ${
+            item.cost_type === 'shared'
+              ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
+              : 'border-indigo-200 bg-[#EEF2FF] text-[#4F46E5]'
+          }`}
+          title="Klik untuk tukar Individual vs Shared"
+        >
+          <span className="truncate">
+            {item.cost_type === 'shared' ? 'Shared (Patungan)' : 'Individual'}
+          </span>
+        </button>
+      </div>
+
+      {/* Full-Width Cost & Per-Person Bar */}
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5">
+        <div className="flex items-center gap-1.5 whitespace-nowrap">
+          <span className="text-[11px] font-medium text-slate-500">Rp</span>
+          <input
+            type="number"
+            step={5000}
+            min={0}
+            value={item.estimated_cost}
+            onChange={(e) => onUpdateCost(item.id, Number(e.target.value) || 0)}
+            aria-label="Estimasi biaya"
+            className="tabular-nums w-20 rounded-lg border border-[#E2E8F0] bg-white px-2 py-0.5 text-right text-xs font-bold text-[#0F172A] focus:border-[#4F46E5] focus:outline-none"
+          />
+        </div>
+        <span className="tabular-nums shrink-0 text-xs font-extrabold text-[#4F46E5]">
+          {formatRupiah(perPerson)} / org
+        </span>
+      </div>
+
+      <p className="mt-1.5 truncate text-[11px] text-slate-500">
+        {item.notes || 'Siap berangkat bersama'}
+      </p>
     </div>
   );
 }
@@ -490,9 +497,10 @@ export default function TripWorkspaceClient({ inviteCode }: TripWorkspaceClientP
   // Add Place Quick Catalog Modal
   const [catalogModalOpen, setCatalogModalOpen] = useState(false);
 
-  // Drag container tracking for @dnd-kit/react + @dnd-kit/helpers
+  // Drag container tracking & mobile section view switcher
   const [dragContainers, setDragContainers] = useState<Record<string, string[]> | null>(null);
   const [activeDragId, setActiveDragId] = useState<string | null>(null);
+  const [mobilePanel, setMobilePanel] = useState<'all' | 'wishlist' | 'itinerary' | 'map'>('all');
   const [toast, setToast] = useState<string | null>(null);
 
   const showToast = useCallback((msg: string) => {
@@ -733,24 +741,32 @@ export default function TripWorkspaceClient({ inviteCode }: TripWorkspaceClientP
   const activeDraggedItem = activeDragId ? itemMap.get(activeDragId) : null;
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] pb-12">
+    <div
+      data-page-scope="subpage"
+      className="min-h-screen bg-[#F8FAFC] pb-0"
+    >
       <ScrollProgressBar />
-      {/* TOP TRIP CONTROL BAR */}
-      <header className="sticky top-0 z-40 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-          {/* Left: Back + Editable Title & Date Range */}
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-[#4F46E5]/40 hover:text-[#4F46E5]"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Jelajah</span>
-            </Link>
+      {/* TOP TRIP CONTROL BAR (non-sticky on mobile so content & map scroll cleanly, sticky on lg+) */}
+      <header className="border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md lg:sticky lg:top-0 lg:z-40">
+        <div className="mx-auto flex max-w-[1440px] flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          {/* Left: Back + Brand + Editable Title & Date Range */}
+          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:gap-3">
+            <div className="flex items-center justify-between gap-2">
+              <Link
+                href="/"
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:border-[#4F46E5]/40 hover:text-[#4F46E5]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                <span>Jelajah</span>
+              </Link>
+              <span className="rounded-full bg-[#EEF2FF] px-2.5 py-1 text-[10px] font-bold tracking-wide text-[#4F46E5] sm:hidden">
+                Kode: {trip.invite_code}
+              </span>
+            </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2.5 min-w-0">
               <SpotlyLogo variant="mark" height={32} />
-              <div>
+              <div className="min-w-0 flex-1">
                 {editingTitle ? (
                   <form
                     onSubmit={async (e) => {
@@ -766,7 +782,7 @@ export default function TripWorkspaceClient({ inviteCode }: TripWorkspaceClientP
                       value={titleDraft}
                       onChange={(e) => setTitleDraft(e.target.value)}
                       autoFocus
-                      className="rounded-lg border border-[#4F46E5] px-2.5 py-1 font-display text-base font-bold text-[#0F172A] focus:outline-none"
+                      className="w-full rounded-lg border border-[#4F46E5] px-2.5 py-1 font-display text-sm font-bold text-[#0F172A] focus:outline-none sm:text-base"
                     />
                     <button
                       type="submit"
@@ -783,16 +799,16 @@ export default function TripWorkspaceClient({ inviteCode }: TripWorkspaceClientP
                       setTitleDraft(trip.title);
                       setEditingTitle(true);
                     }}
-                    className="group flex items-center gap-1.5 text-left"
+                    className="group flex max-w-full items-center gap-1.5 text-left"
                   >
-                    <h1 className="font-display text-base font-extrabold text-[#0F172A] sm:text-lg">
+                    <h1 className="truncate font-display text-base font-extrabold text-[#0F172A] sm:text-lg">
                       {trip.title}
                     </h1>
-                    <Edit3 className="h-3.5 w-3.5 text-slate-400 group-hover:text-[#4F46E5]" />
+                    <Edit3 className="h-3.5 w-3.5 shrink-0 text-slate-400 group-hover:text-[#4F46E5]" />
                   </button>
                 )}
 
-                <div className="relative flex items-center gap-2 text-xs text-slate-500">
+                <div className="relative flex flex-wrap items-center gap-2 text-xs text-slate-500">
                   <button
                     type="button"
                     onClick={() => setEditingDates((v) => !v)}
@@ -801,7 +817,7 @@ export default function TripWorkspaceClient({ inviteCode }: TripWorkspaceClientP
                     <Calendar className="h-3 w-3 text-[#4F46E5]" />
                     <span>{formatDateRangeID(trip.start_date, trip.end_date)}</span>
                   </button>
-                  <span className="rounded-full bg-[#EEF2FF] px-2 py-0.5 text-[10px] font-bold text-[#4F46E5]">
+                  <span className="hidden rounded-full bg-[#EEF2FF] px-2 py-0.5 text-[10px] font-bold text-[#4F46E5] sm:inline-block">
                     Kode: {trip.invite_code}
                   </span>
 
@@ -844,63 +860,97 @@ export default function TripWorkspaceClient({ inviteCode }: TripWorkspaceClientP
             </div>
           </div>
 
-          {/* Right: Collaborators, Invite, Copy to WA, Shared Budget Summary */}
-          <div className="flex flex-wrap items-center gap-2.5">
-            {/* Active Collaborators */}
-            <div className="flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-[#F8FAFC] py-1 pl-2 pr-3">
-              <div className="flex -space-x-2">
-                {trip.members.slice(0, 4).map((m) => (
-                  <span
-                    key={m.id}
-                    title={m.nickname}
-                    style={{ backgroundColor: m.avatar_color }}
-                    className="flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold text-white ring-2 ring-white"
-                  >
-                    {m.nickname[0]?.toUpperCase()}
+          {/* Right: Symmetrical Mobile Collaborators + Shared Budget & Action Pair */}
+          <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5">
+            {/* Collaborators & Shared Budget Summary */}
+            <div className="flex items-center justify-between gap-2 rounded-2xl border border-indigo-200 bg-[#EEF2FF]/75 px-3 py-2 sm:border-0 sm:bg-transparent sm:p-0">
+              <button
+                type="button"
+                onClick={() => setGuestModalOpen(true)}
+                className="flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white py-1 pl-1.5 pr-2.5 transition hover:border-[#4F46E5]/40 sm:bg-[#F8FAFC] sm:pl-2 sm:pr-3"
+              >
+                <div className="flex -space-x-2">
+                  {trip.members.slice(0, 4).map((m) => (
+                    <span
+                      key={m.id}
+                      title={m.nickname}
+                      style={{ backgroundColor: m.avatar_color }}
+                      className="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-bold text-white ring-2 ring-white sm:h-7 sm:w-7 sm:text-[11px]"
+                    >
+                      {m.nickname[0]?.toUpperCase()}
+                    </span>
+                  ))}
+                </div>
+                <span className="text-[11px] font-semibold text-slate-600 sm:text-xs">
+                  {trip.members.length} Aktif
+                </span>
+              </button>
+
+              <div className="flex items-center gap-2 text-right sm:rounded-2xl sm:border sm:border-indigo-200 sm:bg-[#EEF2FF] sm:px-4 sm:py-1.5 sm:text-left">
+                <Wallet className="hidden h-4 w-4 text-[#4F46E5] sm:block" />
+                <div>
+                  <span className="block text-[9.5px] font-bold uppercase tracking-wider text-[#4F46E5] sm:text-[10px]">
+                    Shared Budget
                   </span>
-                ))}
+                  <span className="tabular-nums font-display text-xs font-extrabold text-[#0F172A] sm:text-sm">
+                    Est. {formatRupiah(budgetPerPerson)} / orang
+                  </span>
+                </div>
               </div>
-              <span className="text-xs font-semibold text-slate-600">
-                {trip.members.length} Aktif
-              </span>
             </div>
 
-            <button
-              type="button"
-              onClick={handleCopyInvite}
-              className="inline-flex items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] transition hover:border-[#4F46E5]/40 hover:bg-[#EEF2FF]/60 hover:text-[#4F46E5]"
-            >
-              <Share2 className="h-3.5 w-3.5" />
-              <span>Invite</span>
-            </button>
+            {/* Symmetrical 2-Column Action Buttons on Mobile */}
+            <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
+              <button
+                type="button"
+                onClick={handleCopyInvite}
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] transition hover:border-[#4F46E5]/40 hover:bg-[#EEF2FF]/60 hover:text-[#4F46E5]"
+              >
+                <Share2 className="h-3.5 w-3.5" />
+                <span>Invite</span>
+              </button>
 
-            <button
-              type="button"
-              onClick={handleCopyToWa}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#0F172A] px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800"
-            >
-              <Copy className="h-3.5 w-3.5" />
-              <span>Copy to WA</span>
-            </button>
-
-            {/* Shared Budget Summary Card */}
-            <div className="flex items-center gap-2.5 rounded-2xl border border-indigo-200 bg-[#EEF2FF] px-4 py-1.5">
-              <Wallet className="h-4 w-4 text-[#4F46E5]" />
-              <div>
-                <span className="block text-[10px] font-bold uppercase tracking-wider text-[#4F46E5]">
-                  Shared Budget
-                </span>
-                <span className="tabular-nums font-display text-sm font-extrabold text-[#0F172A]">
-                  Est. {formatRupiah(budgetPerPerson)} / orang
-                </span>
-              </div>
+              <button
+                type="button"
+                onClick={handleCopyToWa}
+                className="inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0F172A] px-4 py-2 text-xs font-semibold text-white transition hover:bg-slate-800"
+              >
+                <Copy className="h-3.5 w-3.5" />
+                <span>Copy to WA</span>
+              </button>
             </div>
           </div>
         </div>
       </header>
 
       {/* SYMMETRICAL 3-COLUMN COLLABORATIVE WORKSPACE */}
-      <main className="mx-auto mt-6 max-w-[1440px] px-4 sm:px-6 lg:px-8">
+      <main className="mx-auto mt-4 max-w-[1440px] px-4 pb-6 sm:mt-6 sm:px-6 lg:px-8">
+        {/* Mobile Panel Switcher (jump instantly to Peta Rute, Itinerary, or Wishlist) */}
+        <div className="mb-4 grid grid-cols-4 gap-1 rounded-2xl border border-[#E2E8F0] bg-white p-1 shadow-2xs lg:hidden">
+          {[
+            { id: 'all' as const, label: 'Semua' },
+            { id: 'wishlist' as const, label: `Wishlist (${wishlistItems.length})` },
+            { id: 'itinerary' as const, label: `Day ${activeDay?.day_number ?? 1} (${scheduledDayItems.length})` },
+            { id: 'map' as const, label: 'Peta Rute' },
+          ].map((tab) => {
+            const active = mobilePanel === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setMobilePanel(tab.id)}
+                className={`rounded-xl px-1.5 py-2 text-[11px] font-bold transition ${
+                  active
+                    ? 'bg-[#0F172A] text-white shadow-2xs'
+                    : 'text-slate-600 hover:bg-slate-50'
+                }`}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
+        </div>
+
         <DragDropProvider
           onDragStart={(event) => {
             const id = event.operation.source?.id;
@@ -921,16 +971,20 @@ export default function TripWorkspaceClient({ inviteCode }: TripWorkspaceClientP
             }
           }}
         >
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch lg:gap-6">
             {/* LEFT COLUMN: WISHLIST & VOTING */}
-            <section className="flex flex-col rounded-2xl border border-[#E2E8F0] bg-white shadow-xs lg:col-span-4">
+            <section
+              className={`${
+                mobilePanel === 'all' || mobilePanel === 'wishlist' ? 'flex' : 'hidden lg:flex'
+              } flex-col rounded-2xl border border-[#E2E8F0] bg-white shadow-xs lg:col-span-4 lg:h-[740px]`}
+            >
               <div className="flex items-center justify-between border-b border-[#E2E8F0] px-4 py-3.5">
                 <div>
                   <h2 className="font-display text-sm font-bold text-[#0F172A]">
                     Wishlist &amp; Voting ({wishlistItems.length})
                   </h2>
                   <p className="text-[11px] text-slate-500">
-                    Otomatis diurutkan dari suara terbanyak • Seret ke Day
+                    Urut suara terbanyak • Seret ke Day
                   </p>
                 </div>
                 <button
@@ -945,7 +999,7 @@ export default function TripWorkspaceClient({ inviteCode }: TripWorkspaceClientP
 
               <DroppableZone
                 id="wishlist"
-                className="flex-1 space-y-3 overflow-y-auto p-4 max-h-[680px] tripwe-scroll"
+                className="flex-1 space-y-3 overflow-y-auto p-3.5 max-h-[460px] sm:p-4 lg:max-h-none tripwe-scroll"
               >
                 {wishlistItems.length === 0 ? (
                   <div className="rounded-2xl border border-dashed border-[#E2E8F0] p-8 text-center">
@@ -1011,7 +1065,11 @@ export default function TripWorkspaceClient({ inviteCode }: TripWorkspaceClientP
             </section>
 
             {/* CENTER COLUMN: ITINERARY BUILDER */}
-            <section className="flex flex-col rounded-2xl border border-[#E2E8F0] bg-white shadow-xs lg:col-span-4">
+            <section
+              className={`${
+                mobilePanel === 'all' || mobilePanel === 'itinerary' ? 'flex' : 'hidden lg:flex'
+              } flex-col rounded-2xl border border-[#E2E8F0] bg-white shadow-xs lg:col-span-4 lg:h-[740px]`}
+            >
               <div className="border-b border-[#E2E8F0] px-4 py-3.5">
                 <div className="flex items-center justify-between gap-2">
                   <div>
@@ -1029,7 +1087,7 @@ export default function TripWorkspaceClient({ inviteCode }: TripWorkspaceClientP
                 </div>
 
                 {/* Day Switcher Tabs (also valid drag drop targets!) */}
-                <div className="mt-3 flex flex-wrap gap-1.5">
+                <div className="no-scrollbar mt-3 flex items-center gap-1.5 overflow-x-auto pb-0.5 sm:flex-wrap">
                   {trip.days.map((day) => (
                     <DroppableDayTab
                       key={day.id}
@@ -1046,7 +1104,7 @@ export default function TripWorkspaceClient({ inviteCode }: TripWorkspaceClientP
               {activeDay && (
                 <DroppableZone
                   id={activeDay.id}
-                  className="flex-1 space-y-3 overflow-y-auto p-4 max-h-[620px] tripwe-scroll"
+                  className="flex-1 space-y-3 overflow-y-auto p-3.5 max-h-[520px] sm:p-4 lg:max-h-none tripwe-scroll"
                 >
                   <div className="flex items-center justify-between rounded-xl bg-[#EEF2FF]/70 px-3.5 py-2 text-xs">
                     <span className="font-bold text-[#4F46E5]">{activeDay.title}</span>
@@ -1072,7 +1130,7 @@ export default function TripWorkspaceClient({ inviteCode }: TripWorkspaceClientP
                         initial={{ scaleY: 0 }}
                         animate={{ scaleY: 1 }}
                         transition={{ duration: 0.45, ease: TRIPWE_EASE }}
-                        className="absolute bottom-4 left-1 top-3 w-0.5 origin-top rounded-full bg-gradient-to-b from-[#4F46E5] via-indigo-300 to-emerald-400"
+                        className="absolute bottom-4 left-1 top-3 w-0.5 origin-top rounded-full bg-[#4F46E5]"
                       />
                       <div className="space-y-3">
                         {scheduledDayItems.map((item, idx) => (
@@ -1135,7 +1193,11 @@ export default function TripWorkspaceClient({ inviteCode }: TripWorkspaceClientP
             </section>
 
             {/* RIGHT COLUMN: INTERACTIVE ROUTE MAP */}
-            <section className="lg:col-span-4">
+            <section
+              className={`${
+                mobilePanel === 'all' || mobilePanel === 'map' ? 'block' : 'hidden lg:block'
+              } lg:col-span-4 lg:h-[740px]`}
+            >
               <RouteMap
                 items={scheduledDayItems}
                 dayLabel={activeDay?.title || 'Rute Harian'}
@@ -1159,6 +1221,8 @@ export default function TripWorkspaceClient({ inviteCode }: TripWorkspaceClientP
           </DragOverlay>
         </DragDropProvider>
       </main>
+
+      <Footer activeInviteCode={trip.invite_code} />
 
       {/* GUEST MODE & INVITE MODAL */}
       {guestModalOpen && (
@@ -1314,7 +1378,7 @@ export default function TripWorkspaceClient({ inviteCode }: TripWorkspaceClientP
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.95 }}
             transition={{ duration: 0.25, ease: TRIPWE_EASE }}
-            className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-[#0F172A] px-5 py-3 text-xs font-semibold text-white shadow-2xl"
+            className="fixed bottom-4 left-4 right-4 z-50 flex items-center justify-center gap-2 rounded-full bg-[#0F172A] px-5 py-3 text-xs font-semibold text-white shadow-2xl sm:bottom-6 sm:left-auto sm:right-6"
           >
             <CheckCircle2 className="h-4 w-4 text-emerald-400" />
             <span>{toast}</span>
